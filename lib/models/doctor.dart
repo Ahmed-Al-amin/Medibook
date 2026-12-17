@@ -10,4 +10,14 @@ class Doctor {
     required this.city,
     required this.phone,
   });
+
+  factory Doctor.fromJson(Map<String, dynamic> json) {
+    final address = json['address'] as Map<String, dynamic>;
+    return Doctor(
+      id: (json['id'] as num).toInt(),
+      name: json['name'] as String,
+      city: address['city'] as String,
+      phone: json['phone'] as String,
+    );
+  }
 }

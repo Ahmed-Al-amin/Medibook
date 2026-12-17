@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
 import '../contract/services.dart';
+import 'doctors_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -43,7 +44,9 @@ class _LoginScreenState extends State<LoginScreen> {
       }
 
       if (!mounted) return;
-      // TODO: Navigate to DoctorsScreen once implemented.
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const DoctorsScreen()),
+      );
     } on AuthFailure catch (e) {
       if (!mounted) return;
       setState(() {
