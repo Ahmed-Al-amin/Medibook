@@ -18,4 +18,30 @@ class Appointment {
     required this.time,
     required this.userEmail,
   });
+
+  Map<String, Object?> toMap() {
+    return {
+      if (id != null) 'id': id,
+      'doctorId': doctorId,
+      'doctorName': doctorName,
+      'patientName': patientName,
+      'phone': phone,
+      'date': date,
+      'time': time,
+      'userEmail': userEmail,
+    };
+  }
+
+  factory Appointment.fromMap(Map<String, Object?> map) {
+    return Appointment(
+      id: (map['id'] as num?)?.toInt(),
+      doctorId: (map['doctorId'] as num).toInt(),
+      doctorName: map['doctorName'] as String,
+      patientName: map['patientName'] as String,
+      phone: map['phone'] as String,
+      date: map['date'] as String,
+      time: map['time'] as String,
+      userEmail: map['userEmail'] as String,
+    );
+  }
 }
