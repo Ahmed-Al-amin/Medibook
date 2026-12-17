@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../contract/keys.dart';
 import '../contract/service_scope.dart';
 import '../models/doctor.dart';
+import 'appointments_screen.dart';
+import 'booking_screen.dart';
 import 'login_screen.dart';
 
 class DoctorsScreen extends StatefulWidget {
@@ -61,11 +63,21 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
   }
 
   void _openAppointments() {
-    // TODO: Navigate to AppointmentsScreen once implemented.
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const AppointmentsScreen()),
+    );
   }
 
   void _openBooking(Doctor doctor) {
-    // TODO: Navigate to BookingScreen(doctor: doctor) once implemented.
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BookingScreen(
+          doctorId: doctor.id,
+          doctorName: doctor.name,
+          city: doctor.city,
+        ),
+      ),
+    );
   }
 
   @override
