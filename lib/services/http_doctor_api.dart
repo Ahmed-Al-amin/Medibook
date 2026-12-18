@@ -9,7 +9,7 @@ class HttpDoctorApi implements DoctorApi {
   HttpDoctorApi({http.Client? client}) : _client = client ?? http.Client();
 
   static final Uri _doctorsUri = Uri.parse(
-    'https://jsonplaceholder.typicode.com/users',
+    'https://api.npoint.io/d5efefdc4ac87721263d',
   );
 
   final http.Client _client;
